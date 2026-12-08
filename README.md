@@ -59,15 +59,15 @@ AI 不是简单的代码生成器，而是参与需求理解、方案分析、�
 guolian-leasing-context
 ```
 
-根仓库管理：
+根仓库是 teamai 团队 harness 仓库，管理：
 
 - `README.md`：项目背景和整体使用说明；
-- `AGENTS.md`：团队级 AI 原生协作规则；
+- `AGENTS.md`：团队级 AI 原生协作规则（指针，指向 `claudemd/team.md`）；
+- `claudemd/`：核心 AI 开发规则（teamai 分发为每个工具的共享指令）；
+- `rules/`：开发细则规则（Sonar、后端、前端、接口、测试、Git，按触发条件加载）；
+- `skills/`：可复用工作流，其中 `guolian-test-workflow` 自带完整的跨仓库验收测试工程；
+- `env/`：测试环境变量（teamai 自动注入成员环境）；
 - `docs/`：架构、业务规则、接口约定、工作项和决策记录；
-- `.agents/skills/`：项目级共享 Skill；
-- `tests/`：跨仓库接口和浏览器验收测试；
-- `scripts/`：工作区测试和协作辅助脚本；
-- `playwright.config.ts`、`package.json`：根测试工程配置；
 - `guolian-leasing-workspace.code-workspace`：VS Code 多根工作区配置。
 
 前后端代码继续由各自子仓库管理：
@@ -186,40 +186,29 @@ git -C <模块目录> status --short
 | --- | --- | --- |
 | 单元测试 | 各代码子仓库 | 验证计算、状态、校验、Service 和工具函数 |
 | 模块测试 | 各代码子仓库 | 验证 Controller、Service、Mapper 和局部集成 |
-| 接口测试 | 根仓库 `tests/api/` | 验证 HTTP 契约、权限、错误响应和跨服务调用 |
-| 浏览器测试 | 根仓库 `tests/e2e/` | 验证真实用户操作和页面可观察结果 |
+| 接口测试 | `guolian-test-workflow` skill 内 `tests/api/` | 验证 HTTP 契约、权限、错误响应和跨服务调用 |
+| 浏览器测试 | `guolian-test-workflow` skill 内 `tests/e2e/` | 验证真实用户操作和页面可观察结果 |
 | 人工验收 | 工作项 | 验证复杂视觉、报表和无法稳定自动化的业务判断 |
 
-根测试工程使用 Playwright。安装依赖：
+跨仓库验收测试工程随 `guolian-test-workflow` skill 由 teamai 分发到每个成员工作区的 `.claude/skills/guolian-test-workflow/`（及各 AI 工具对应 skills 目录），在 skill 目录内运行：
 
 ```powershell
+cd .claude/skills/guolian-test-workflow
 npm install
 npm run test:install-browser
+Copy-Item .env.example .env.test   # 填写 TEST_BASE_URL 等
+npm run test:list                  # 测试发现检查
+npm run test:smoke                 # 冒烟测试
 ```
 
-复制测试环境模板：
-
-```powershell
-Copy-Item .env.example .env.test
-```
-
-运行测试发现检查：
-
-```powershell
-npm run test:list
-```
-
-运行冒烟测试：
-
-```powershell
-npm run test:smoke
-```
-
-指定测试环境并以可见浏览器运行：
+或使用脚本（自动按需安装依赖）：
 
 ```powershell
 .\scripts\test-smoke.ps1 -BaseUrl http://测试环境地址 -Headed
+.\scripts\test-all.ps1  -BaseUrl http://测试环境地址
 ```
+
+测试环境变量由 teamai 的 `env/env.yaml` 自动注入（TEST_BASE_URL 等），也可用 `.env.test` 覆盖。
 
 测试账号、密码、令牌、认证状态、测试报告和截图不得提交到 Git。浏览器测试失败时，应分析截图、录像、Trace、控制台和网络请求，并区分代码缺陷、测试缺陷、数据问题和环境阻塞。
 
@@ -227,7 +216,7 @@ npm run test:smoke
 
 - `docs/testing-strategy.md`
 - `docs/test-environments.md`
-- `.agents/skills/guolian-test-workflow/SKILL.md`
+- `skills/guolian-test-workflow/SKILL.md`
 
 ## 六、重要文档导航
 
@@ -241,7 +230,7 @@ npm run test:smoke
 | `docs/workspace-manifest.md` | 子仓库清单和工作区边界 |
 | `docs/work-items/` | 跨仓库功能开发记录 |
 | `docs/decisions/` | 架构、兼容性和协作决策 |
-| `.agents/skills/` | 项目级可复用开发和测试工作流 |
+| `skills/` | 可复用开发和测试工作流（含跨仓库验收测试工程） |
 
 ## 七、基本原则
 

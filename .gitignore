@@ -1,34 +1,30 @@
-# 当前根仓库只管理项目上下文、测试工程和编辑器配置，不管理任何前后端源码
+# 当前根仓库是 teamai 团队 harness 仓库，只管理 AI 资源和协作文档，不管理任何前后端源码
 /*
 
-# 根仓库允许跟踪的文件
+# 根仓库允许跟踪的文件（teamai 资源目录 + 仓库元信息）
 !/.gitignore
-!/.env.example
-!/package.json
-!/package-lock.json
-!/playwright.config.ts
 !/*.code-workspace
 !/README.md
-!/claudemd/
-!/claudemd/**
-!/skills/
-!/skills/**
 !/teamai.yaml
 !/AGENTS.md
 !/CLAUDE.md
+!/claudemd/
+!/claudemd/**
+!/rules/
+!/rules/**
+!/skills/
+!/skills/**
 !/docs/
 !/docs/**
-!/scripts/
-!/scripts/**
-!/tests/
-!/tests/**
+!/env/
+!/env/**
 
-# 测试环境、认证状态和运行产物不得提交
-.env
-.env.*
-!.env.example
-/node_modules/
-/playwright-report/
-/test-results/
-/blob-report/
-/tests/.auth/
+# skill 内测试工程的敏感文件与运行产物不得提交
+/skills/**/.env
+/skills/**/.env.*
+!/skills/**/.env.example
+/skills/**/node_modules/
+/skills/**/playwright-report/
+/skills/**/test-results/
+/skills/**/blob-report/
+/skills/**/tests/.auth/
