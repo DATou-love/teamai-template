@@ -1,0 +1,70 @@
+{
+  "folders": [
+    {
+      "name": "项目文档",
+      "path": "."
+    },
+    {
+      "name": "基础服务启动器",
+      "path": "base-service-starter"
+    },
+    {
+      "name": "租赁核心",
+      "path": "leasing-core"
+    },
+    {
+      "name": "融资业务",
+      "path": "leasing-financing"
+    },
+    {
+      "name": "融资流程",
+      "path": "leasing-financing-flow"
+    },
+    {
+      "name": "通用流程",
+      "path": "leasing-flow"
+    },
+    {
+      "name": "前端应用",
+      "path": "leasing-frontend"
+    },
+    {
+      "name": "国联资产核心",
+      "path": "leasing-guolianzc-core"
+    },
+    {
+      "name": "国联资产流程",
+      "path": "leasing-guolianzc-flow"
+    },
+    {
+      "name": "租金服务",
+      "path": "leasing-rent"
+    },
+    {
+      "name": "租金公共模块",
+      "path": "leasing-rent-common"
+    },
+    {
+      "name": "档案基础模块",
+      "path": "sddm-archive"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "base-service-starter": true,
+      "leasing-core": true,
+      "leasing-financing": true,
+      "leasing-financing-flow": true,
+      "leasing-flow": true,
+      "leasing-frontend": true,
+      "leasing-guolianzc-core": true,
+      "leasing-guolianzc-flow": true,
+      "leasing-rent": true,
+      "leasing-rent-common": true,
+      "sddm-archive": true
+    },
+    "search.useIgnoreFiles": true,
+    "search.useParentIgnoreFiles": false,
+    "git.autoRepositoryDetection": "subFolders"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "国联项目测试工作流"
+  short_description: "按业务验收标准设计、执行并复核跨仓库自动化测试"
+  default_prompt: "使用 $guolian-test-workflow 根据业务目标和验收标准设计并执行测试，输出结果与可复查证据。"

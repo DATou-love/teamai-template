@@ -1,0 +1,31 @@
+# 当前根仓库只管理项目上下文、测试工程和编辑器配置，不管理任何前后端源码
+/*
+
+# 根仓库允许跟踪的文件
+!/.gitignore
+!/.env.example
+!/package.json
+!/package-lock.json
+!/playwright.config.ts
+!/*.code-workspace
+!/README.md
+!/.agents/
+!/.agents/skills/
+!/.agents/skills/**
+!/AGENTS.md
+!/docs/
+!/docs/**
+!/scripts/
+!/scripts/**
+!/tests/
+!/tests/**
+
+# 测试环境、认证状态和运行产物不得提交
+.env
+.env.*
+!.env.example
+/node_modules/
+/playwright-report/
+/test-results/
+/blob-report/
+/tests/.auth/
