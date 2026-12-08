@@ -1,0 +1,9 @@
+team: guolian-leasing
+description: 国联资产租赁业务平台团队 AI harness
+repo: https://github.com/DATou-love/teamai-template.git
+provider: github
+sharing:
+  env:
+    injectShellProfile: true
+  gitExclude:
+    enabled: true

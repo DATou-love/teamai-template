@@ -9,9 +9,11 @@
 !/playwright.config.ts
 !/*.code-workspace
 !/README.md
-!/.agents/
-!/.agents/skills/
-!/.agents/skills/**
+!/claudemd/
+!/claudemd/**
+!/skills/
+!/skills/**
+!/teamai.yaml
 !/AGENTS.md
 !/docs/
 !/docs/**
